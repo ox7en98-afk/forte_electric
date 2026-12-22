@@ -3,168 +3,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>كهربائي فورتي 2010</title>
+<title>Car Scanner فورتي 2010</title>
 <style>
-body{font-family:sans-serif;background:#0b2a5b;color:#fff;margin:0;padding:16px}
-h1{text-align:center;font-size:26px;margin:6px}
-.bolt{text-align:center;font-size:54px}
-input,textarea{width:100%;padding:12px;border-radius:10px;border:0;font-size:17px;box-sizing:border-box;margin:8px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.tile{background:#fff;color:#111;border-radius:16px;padding:18px 10px;text-align:center;cursor:pointer}
-.tile .pic{font-size:58px;line-height:1.2}
-.tile b{display:block;font-size:18px;color:#0b2a5b;margin-top:8px}
-.tile span{font-size:14px;color:#555}
+body{font-family:sans-serif;background:#101418;color:#fff;margin:0;padding:14px}
+h1{text-align:center;font-size:24px;margin:4px}
+.sub{text-align:center;color:#9fb3c8;margin-bottom:12px}
+.gauges{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gauge{background:#1b222b;border:2px solid #2e3a47;border-radius:50%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge b{font-size:34px;color:#ffc400}
+.gauge span{color:#9fb3c8}
+input,textarea{width:100%;padding:13px;border-radius:10px;border:0;font-size:17px;box-sizing:border-box;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tile{background:#1b222b;border:1px solid #2e3a47;border-radius:14px;padding:18px 8px;text-align:center;cursor:pointer}
+.tile .pic{font-size:46px}
+.tile b{display:block;margin-top:6px}
+.tile span{color:#9fb3c8;font-size:13px}
 .page{display:none}
-.back{width:100%;padding:14px;border:0;border-radius:10px;background:#ffc400;font-size:18px;font-weight:bold;margin:10px 0}
-.box{background:#fff;color:#111;border-radius:16px;padding:16px}
-.box .pic{font-size:64px;text-align:center}
-.box h2{text-align:center;color:#0b2a5b;margin:6px}
-.row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #ddd;padding:10px 0}
-.amp{background:#ffc400;border-radius:8px;padding:2px 10px;font-weight:bold;white-space:nowrap;height:fit-content}
+.back{width:100%;padding:14px;border:0;border-radius:10px;background:#ffc400;font-size:18px;font-weight:bold;margin:10px 0;color:#111}
+.box{background:#1b222b;border-radius:14px;padding:16px}
+.box h2{text-align:center;color:#ffc400}
+.row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #2e3a47;padding:10px 0}
+.amp{background:#ffc400;color:#111;border-radius:8px;padding:2px 10px;font-weight:bold;white-space:nowrap;height:fit-content}
+.ok{background:#1e7d32;color:#fff;text-align:center;padding:12px;border-radius:10px;font-weight:bold}
 </style>
 </head>
 <body>
-<div class="bolt">⚡</div>
-<h1>كهربائي فورتي 2010</h1>
+<h1>⚡ Car Scanner فورتي 2010</h1>
+<div class="sub">قطعتك ELM327 بلوتوث، اقرا الحية بكار سكنر واشرحها هنا</div>
 <div id="home">
-<input id="q" placeholder="ابحث: هورن، حساس، P0335، عقل..." oninput="search()">
+<div class="gauges">
+<div class="gauge"><b>700</b><span>RPM سلولي طبيعي</span></div>
+<div class="gauge"><b>90°</b><span>حرارة ماء طبيعية</span></div>
+<div class="gauge"><b>14.0</b><span>فولتية شحن طبيعية</span></div>
+<div class="gauge"><b>0.8-1.5</b><span>MAP سلولي فولت</span></div>
+</div>
+<input id="q" placeholder="ادخل الكود او ابحث: P0335، هورن، حساس كرنك..." oninput="search()">
 <div id="results"></div>
 <div class="grid" id="menu"></div>
+<p class="ok">الربط الحي: افتح Car Scanner واربط قطعتك OBDII</p>
 </div>
 <div id="page" class="page">
-<button class="back" onclick="goHome()">⬅ رجوع للقائمة الرئيسية</button>
+<button class="back" onclick="goHome()">⬅ رجوع</button>
 <div class="box" id="content"></div>
-<button class="back" onclick="goHome()">⬅ رجوع للقائمة الرئيسية</button>
+<button class="back" onclick="goHome()">⬅ رجوع</button>
 </div>
 <script>
 var sections=[
-{pic:"🧰",title:"علبة الفيوزات الداخلية",sub:"يم السائق، 25 فيوز",rows:[
-["START","10A","ريلي السلف وحساس الكير"],["A/CON SW","10A","سويج التبريد وكمبيوتر المحرك"],["MIRR. HTD","10A","تدفئة المرايات الجانبية"],["S/HTR","15A","تدفئة الكراسي الامامية"],["A/CON","10A","ريلي فان الداخلية والتبريد وفتحة السقف"],["HEAD LAMP","10A","ريليات اللايت العالي والناصي"],["WIPER (FR)","25A","الماسحات الامامية وماطورها"],["DRL","15A","لايت النهاري"],["FOG LP RR","10A","كشاف الضباب الخلفي"],["P/WDW DR","25A","جام السائق والجام الخلفي يسار"],["P/WDW ASS","25A","جام الراكب والجام الخلفي يمين"],["D/CLOCK","10A","المسجل والساعة وسويج المرايات"],["P/OUTLET","15A","الولاعة ومنفذ الكهرباء"],["DR LOCK","20A","قفل وفتح الابواب وفتحة السقف"],["DEICER","15A","تدفئة اسفل الجامة الامامية"],["STOP LP","15A","لايت البريك وسويج البريك"],["ROOM LP","15A","لايت السقف والداخلية والصندوق والعدادات"],["AUDIO","15A","المسجل"],["CLUSTER","10A","العدادات"],["A/BAG","15A","الايرباك"],["TAIL LP LH","10A","لايت خلفي يسار ولايت امامي يسار"],["TAIL LP RH","10A","لايت خلفي يمين ولايت امامي يمين ولوحة الرقم"],["HAZARD LP","15A","الدبل اشارة"],["TRUNK OPEN","15A","فتح الصندوق"],["IGN1-A","15A","التشغيل والستيرن الكهربائي"]
+{pic:"📟",title:"قراءات الحساسات",sub:"قارنها بكار سكنر",rows:[
+["RPM السلولي","650-750","حامي وبدون تبريد"],["حرارة الماء ECT","85-95°C","المروحة تشتغل حوالي 95 الى 100"],["MAP سويج مفتوح","4.5-5V","محرك طافي"],["MAP سلولي","0.8-1.5V","اعلى يعني تسريب هواء او توقيت"],["TPS","0.5-4.5V","يفتح تدريجي بدون تقطيع، والثاني عكسه"],["حرارة الهواء IAT","قريب الجو","بالبارد قريبة من حرارة الجو"],["اوكسجين امامي","0.1-0.9V","يتموج بسرعة والمحرك حامي"],["اوكسجين خلفي","0.6-0.8V","ثابت اذا الكتلايزر سليم"],["STFT و LTFT","-10 الى +10%","موجب عالي فقير، سالب عالي غني"],["فولتية الشحن","13.8-14.4V","والمحرك شغال"],["توقيت الاشتعال","5-15°","بالسلولي الحامي تقريبا"],["كرنك CKP","نبضات","بدون RPM بالجهاز ما تشتغل"],["كام CMP","0-5V نبضات","غيابها يأخر التشغيل او يمنعه"]
 ]},
-{pic:"🔋",title:"علبة الفيوزات الخارجية",sub:"يم البطارية، 29 فيوز",rows:[
-["ALT","125A","الدينمو الرئيسي، يغذي اغلب العلبة"],["MDPS","80A","الستيرن الكهربائي"],["ABS 2","40A","نظام ABS والثبات"],["C/FAN","40A","ريليات مروحة الراديتر"],["BLOWER","40A","ريلي فان التبريد"],["HTD GLASS","40A","تدفئة الجامة الخلفية"],["IGN 2","30A","سويج التشغيل وريلي السلف"],["BATT 1","50A","تغذية الداخلية: لايتات خلفية وجام وقفل"],["ABS 1","40A","نظام ABS والثبات"],["IGN 1","30A","سويج التشغيل"],["BATT 2","50A","تغذية الداخلية: مسجل وبريك وقفل وصندوق"],["ECU","30A","ريلي كمبيوتر المحرك الرئيسي"],["IGN COIL","20A","كويلات الاشتعال الاربعة"],["SNSR 2","10A","حساسات الكام وريلي الفيت بمب والمروحة"],["ECU 2","10A","كمبيوتر المحرك وحساس الاوكسجين"],["INJECTOR","10A","النوزلات وحساس الكرنك وريلي التبريد"],["SNSR 1","15A","كمبيوتر المحرك وصمام التبخير"],["ECU 1","10A","كمبيوتر المحرك"],["ECU 3","15A","كويلات الاشتعال وكمبيوتر المحرك"],["A/CON","10A","ريلي كمبريسر التبريد"],["F/PUMP","15A","ريلي فيت بمب البنزين"],["B/UP LP","10A","لايت الرجوع للخلف"],["ABS","10A","كمبيوتر ABS وفيشة الفحص"],["SNSR 3","10A","حساس السرعة وسويج البريك"],["H/LP LO LH","10A","اللايت الناصي يسار"],["H/LP LO RH","10A","اللايت الناصي يمين"],["FOG LP FR","10A","ريلي كشافات الضباب الامامية"],["H/LP HI","20A","ريلي اللايت العالي"],["HORN","10A","ريلي الهورن"]
+{pic:"⚠️",title:"اكواد الاعطال",sub:"الكود وشنو تفحص",rows:[
+["P0335","كرنك","حساس الكرنك وفيشته ووايره"],["P0340","كام","حساس الكام وتغذيته وتوقيت المحرك"],["P0106","MAP","فيشة MAP وال5 فولت وتسريب هواء"],["P0118","حرارة ماء","ECT مفتوح، فيشة ومقاومة"],["P0121","TPS","بوابة وفيشة و5 فولت"],["P2135","TPS","اختلاف حساسي البوابة"],["P0130","اوكسجين امامي","حساس وفيشة وتسريب عادم"],["P0420","كتلايزر","افحص اوكسجين خلفي وتسريب اول"],["P0300","مس فاير","كويل وبلك ونوزل وضغط"],["P0171","فقير","تسريب هواء وضغط بنزين وMAP"],["P0441","تبخير","غطاء تانكي وصمام تبخير"],["P0500","سرعة","حساس سرعة ووايره"],["P0562","فولتية واطية","بطارية ودينمو وارضي"],["P0700","كير","ادخل على وحدة الكير واقرا كودها"],["U0100","CAN","تغذية وارضي وخطوط اتصال"],["P0011","CVVT","صمام زيت توقيت وزيت محرك"],["P0325","طرق","حساس طرق وفيشة وشد"]
 ]},
-{pic:"🧠",title:"فيشة العقل ECU",sub:"فيشتين، تغذية وارضي و5 فولت",rows:[
-["الفيشة الكبيرة","صورة 1","بيها بنات عريضة بالاعلى، هاي تغذيات وارضي ومخارج ثقيلة مثل النوزلات والكويلات"],
-["الفيشة الاصغر","صورة 2","اغلبها بنات رفيعة، اشارات حساسات واتصال CAN ودواسة وبوابة"],
-["حالة البنات بالصور","نظيفة","ما مبين حرق او ماي او خضار، دور على بن راجع ليوره او معووج او اقصر من الباقين"],
-["فك وتركيب الفيشة","افصل السالب","افصل سالب البطارية وانتظر دقائق، وارفع قفل الفيشة قبل السحب، لا تسحب من الوايرات"],
-["رقم العقل","39110-xxxxx","طابق الرقم كامل قبل التبديل، الكود بعد الشرطة يختلف حسب المحرك والكير"],
-["الايموبلايزر","برمجة مفتاح","عقل بديل بدون نسخ او برمجة مفتاح ما يشغل السيارة حتى لو الفيشة تركب"],
-["مكان العقل","يم الشوتة","بصف علبة فلتر الهواء، وانتبه لعزل الماي حول الفيشتين"],
-["تغذية دائمة B+","12V","من فيوزات ECU 1 و ECU 2 و ECU 3 بالعلبة الخارجية، موجودة حتى والسويج مطفي"],
-["تغذية سويج IG","12V","تجي من تفتح سويج، اذا ماكو افحص فيوزات IGN 1 و IGN 2 وريلي العقل الرئيسي ECU 30A"],
-["ريلي العقل الرئيسي","ECU 30A","اذا ما يطقطق من تفتح سويج، العقل ما يشتغل ولا يتصل بالجهاز"],
-["ارضي العقل","اقل 0.1V","قيس بين ارضي الفيشة وسالب البطارية والمحرك شغال، اكثر من 0.1 فولت يعني ارضي ضعيف"],
-["خط 5 فولت الحساسات","5V","يغذي MAP و TPS ودواسة البنزين، اذا صفر او 12 فولت اكو شورت بواير او حساس"],
-["فحص الشورت 5V","افصل واحد واحد","افصل الحساسات واحد واحد وراقب رجوع الـ5 فولت، اللي يرجعها هو العاطل"],
-["خطوط CAN","2.5V تقريبا","CAN عالي وواطي كل واحد حوالي 2.5 فولت بالسويج، ومقاومة الشبكة 60 اوم والسويج مطفي"],
-["مقاومة CAN","60Ω","اذا 120 اوم يعني مقاومة طرف مفتوحة، واذا صفر يعني شورت بين الخطين"],
-["مخرج النوزلات","نبضة ارضي","التغذية 12 فولت دائمة على النوزل والعقل ينطي ارضي نبضي، افحص بلمبة فحص نوزل"],
-["مخرج الكويلات","نبضة","تغذية الكويل من IGN COIL 20A و ECU 3، والعقل ينطي اشارة الشرارة"],
-["مخرج ريلي الفيت بمب","ارضي","العقل يأرض ريلي F/PUMP ثواني من تفتح سويج وباستمرار اثناء الدوران"],
-["مخرج المروحة","ارضي","العقل يأرض ريليات C/FAN حسب حرارة الماء وضغط التبريد"],
-["ارقام البنات","حسب الرقم","تختلف حسب رقم العقل والمحرك والكير، لا تعتمد رقم بن بدون مخطط نفس العقل"],
-["قبل تبديل العقل","افحص اول","التغذيات والارضي والـ5 فولت والفيوزات، اغلب اعطال العقل سببها تغذية او ارضي"]
+{pic:"🧠",title:"بنات ECM PCM",sub:"فيشتين العقل",rows:[
+["ECM","محرك بس","بنزين وشرارة وحساسات"],["PCM","محرك وكير","عقل واحد يدير الاثنين، وهو مال سيارتك الاوتو"],["الفيشة الكبيرة","بنات عريضة","تغذية 12 وارضي قوي ومخارج ثقيلة"],["الفيشة الاصغر","بنات رفيعة","اشارات حساسات وCAN ودواسة وبوابة"],["تغذية دائمة B+","12V","من ECU 1 و2 و3 حتى والسويج مطفي"],["تغذية سويج IG","12V","من IGN 1 و2 وريلي ECU 30A"],["ارضي العقل","اقل 0.1V","بين ارضي الفيشة وسالب البطارية والمحرك شغال"],["5 فولت حساسات","5V","لMAP وTPS ودواسة، صفر او 12 يعني شورت"],["ارضي حساسات","Sensor GND","غير ارضي البدي، لا تربطه بالبدي"],["CAN","2.5V / 60Ω","خطين حوالي 2.5 فولت ومقاومة 60 اوم مطفي"],["نوزلات","نبضة ارضي","12 دائمة على النوزل والعقل يأرض"],["كويلات","نبضة","تغذية من IGN COIL 20A"],["فيت بمب","ارضي ريلي","ثواني بفتح السويج وباستمرار بالدوران"],["مروحة","ارضي ريلي","حسب حرارة الماء وضغط التبريد"],["رقم العقل","39110-xxxxx","طابق الرقم كامل وبرمج المفتاح قبل التبديل"]
 ]},
-{pic:"📟",title:"قراءات الحساسات",sub:"القيم الطبيعية بالجهاز",rows:[
-["حرارة الماء ECT","85-95°C","بالمحرك الحامي، والمروحة تشتغل حوالي 95 الى 100"],
-["ECT بارد مقاومة","2.5-3kΩ","بدرجة حرارة الغرفة، والحامي 200 الى 300 اوم"],
-["حرارة الهواء IAT","قريب الجو","بالبارد قريبة من حرارة الجو، وتصعد ويا حرارة المحرك"],
-["MAP سويج مفتوح","4.5-5V","محرك طافي، حوالي 100 كيلو باسكال حسب ضغط الجو"],
-["MAP بالسلولي","0.8-1.5V","حوالي 25 الى 35 كيلو باسكال، اعلى من هذا يعني تسريب هواء او توقيت"],
-["TPS مسدود","0.5V","ويفتح تدريجي لحد 4.5 فولت بالفتح الكامل، بدون تقطيع"],
-["TPS الثاني","عكس الاول","يبدي حوالي 4.5 وينزل الى 0.5، مجموع الاثنين حوالي 5 فولت"],
-["دواسة البنزين APS","0.7 / 4.3V","حساسين عكس بعض مثل TPS، اي اختلاف يطلع كود ويضعف الدعسة"],
-["حساس الكرنك CKP","نبضات","اثناء الدوران اشارة متقطعة، اذا ماكو RPM بالجهاز السيارة ما تشتغل"],
-["CKP مقاومة","500-1000Ω","للنوع المغناطيسي، والهول يفحص بالتغذية والاشارة"],
-["حساس الكام CMP","نبضات 0-5V","تغذية وارضي واشارة، غيابها يأخر التشغيل او يمنعه"],
-["اوكسجين امامي","0.1-0.9V","يتموج بسرعة بين فقير وغني والمحرك حامي بالسلولي"],
-["اوكسجين خلفي","0.6-0.8V","ثابت نسبيا اذا الكتلايزر سليم، تموجه مثل الامامي يعني كتلايزر تعبان"],
-["سخان الاوكسجين","3-10Ω","مقاومة السخان، المفتوح يعني سخان محروق ويطلع كود"],
-["حساس الطرق Knock","اشارة خفيفة","ما ينفحص بالافوميتر بدقة، افحص الواير والفيشة وشد الحساس"],
-["تصحيح البنزين STFT","-10 الى +10%","اعلى موجب يعني فقير وتسريب هواء، وسالب يعني غني ونوزل يسرب"],
-["تصحيح البنزين LTFT","-10 الى +10%","بعيد عن الصفر باستمرار يعني مشكلة هواء او بنزين او MAP"],
-["RPM السلولي","650-750","حامي وبدون تبريد، ويا التبريد يصعد شوية"],
-["توقيت الاشتعال","5-15°","بالسلولي الحامي تقريبا، يتغير ويا الحمل والحرارة"],
-["ضغط التبريد","حساس","اذا صفر الكمبريسر ما يشتغل، واذا عالي المروحة تشتغل سريع"],
-["فولتية الشحن","13.8-14.4V","والمحرك شغال، وتظهر بقراءات الجهاز هم"],
-["سرعة السيارة VSS","تطابق العداد","اذا صفر بالجهاز والعداد يشتغل افحص واير الاشارة للعقل"]
+{pic:"🧰",title:"فيوزات داخلية",sub:"يم السائق",rows:[
+["START","10A","ريلي سلف وحساس كير"],["WIPER FR","25A","ماسحات امامية"],["P/WDW DR","25A","جام سائق وخلفي يسار"],["P/WDW ASS","25A","جام راكب وخلفي يمين"],["P/OUTLET","15A","ولاعة"],["DR LOCK","20A","قفل ابواب"],["STOP LP","15A","لايت بريك"],["ROOM LP","15A","لايت سقف وداخلية"],["AUDIO","15A","مسجل"],["D/CLOCK","10A","مسجل وساعة"],["CLUSTER","10A","عدادات"],["HAZARD LP","15A","دبل اشارة"],["TAIL LP LH","10A","لايت خلفي يسار"],["TAIL LP RH","10A","لايت خلفي يمين"],["HEAD LAMP","10A","ريليات لايت"],["A/CON","10A","فان داخلية وتبريد"]
 ]},
-{pic:"⚠️",title:"اكواد الاعطال",sub:"الكود وشنو تفحص اول",rows:[
-["P0335","كرنك","حساس الكرنك وفيشته ووايره، السيارة تدور وما تشتغل"],
-["P0340","كام","حساس الكام وتغذيته واشارته وتوقيت المحرك"],
-["P0106 / P0107 / P0108","MAP","فيشة MAP والـ5 فولت والارضي وتسريب هواء"],
-["P0113 / P0118","حرارة","IAT او ECT مفتوح، افحص الفيشة والمقاومة"],
-["P0121 / P0122","TPS","بوابة الهواء وفيشتها والـ5 فولت، نظف البوابة وعايرها"],
-["P2135","TPS","اختلاف حساسي البوابة، فيشة او بوابة عاطلة"],
-["P0130 / P0133","اوكسجين امامي","الحساس وفيشته وتسريب عادم قبله"],
-["P0420","كتلايزر","كفاءة الكتلايزر، افحص الاوكسجين الخلفي والتسريب اول"],
-["P0300 - P0304","مس فاير","كويل وبلك ونوزل وضغط، الرقم الاخير رقم السلندر"],
-["P0171 / P0172","فقير / غني","تسريب هواء وضغط بنزين و MAP ونوزلات"],
-["P0441 / P0455","تبخير","غطاء التانكي وصمام التبخير وتسريب خراطيم"],
-["P0500","سرعة","حساس السرعة وفيشته ووايره للعقل والعداد"],
-["P0562 / P0563","فولتية","بطارية ودينمو وارضي، فولتية واطية او عالية على العقل"],
-["P0700","كير","اكو كود بكير السيارة، ادخل على وحدة الكير واقراه"],
-["U0100 / U0101","اتصال CAN","فقدان اتصال العقل او الكير، افحص التغذية والارضي وخطوط CAN"],
-["P0011 / P0014","CVVT","صمام زيت التوقيت وزيت المحرك وضغط الزيت"],
-["P0325","طرق","حساس الطرق وفيشته ووايره وشده على البلوك"]
+{pic:"🔋",title:"فيوزات خارجية",sub:"يم البطارية",rows:[
+["ALT","125A","دينمو رئيسي"],["MDPS","80A","ستيرن كهربائي"],["C/FAN","40A","مروحة راديتر"],["BLOWER","40A","فان تبريد"],["IGN 1 / IGN 2","30A","سويج تشغيل"],["BATT 1 / BATT 2","50A","تغذية داخلية"],["ECU","30A","ريلي عقل رئيسي"],["IGN COIL","20A","كويلات"],["INJECTOR","10A","نوزلات وكرنك"],["F/PUMP","15A","ريلي فيت بمب"],["HORN","10A","ريلي هورن"],["H/LP HI","20A","لايت عالي"],["H/LP LO","10A","لايت ناصي لكل جهة"],["SNSR 2","10A","كام وفيت بمب ومروحة"],["ECU 2","10A","عقل واوكسجين خلفي"],["A/CON","10A","كمبريسر تبريد"]
 ]},
 {pic:"🔌",title:"الريليات",sub:"فحص وتبديل",rows:[
-["ريلي السلف","START","اذا ما يطقطق افحص فيوز START 10A الداخلي و IGN 2"],["ريلي الفيت بمب","F/PUMP","طقطقة خفيفة من تفتح سويج، واذا ساكت بدل مكانه للتجربة"],["ريلي المروحة","C/FAN","فيوزه 40A، اذا المروحة ما تشتغل والمحرك حامي افحصه هو وحساس الحرارة"],["ريلي الهورن","HORN","فيوزه 10A، اذا الهورن ساكت افحص الفيوز ثم الريلي ثم الهورن نفسه"],["ريلي اللايت","H/LP","العالي 20A والناصي 10A لكل جهة"],["ريلي التبريد","A/CON","فيوزه 10A خارجي و 10A داخلي، يتحكم بكمبريسر التبريد"],["قاعدة عامة","تبديل","بدل الريلي المشكوك بيه بريلي نفس الرقم من مكان مو مهم للتجربة قبل الشراء"]
+["سلف","START","افحص START 10A وIGN 2"],["فيت بمب","F/PUMP","طقطقة بفتح السويج"],["مروحة","C/FAN 40A","ويا حساس حرارة"],["هورن","HORN 10A","فيوز ثم ريلي ثم هورن"],["لايت","H/LP","عالي 20 وناصي 10"],["تبريد","A/CON 10A","كمبريسر"],["قاعدة","تبديل تجربة","نفس الرقم من مكان مو مهم"]
 ]},
-{pic:"🛠️",title:"اعطال وفحص سريع",sub:"بطارية، سلف، لايت",rows:[
-["البطارية","12.6V","والمحرك طافي، اقل من 12 يعني ضعيفة"],["الدينمو","13.8-14.4V","والمحرك شغال، اقل من هذا يعني ما يشحن"],["السلف يطقطق مرة","فحص","بطارية وكيبلات وارضي قبل تبديل السلف"],["السلف ساكت","فحص","فيوز START وريلي السلف وسويج الكير"],["اللايت ضعيف","ارضي","نظف ارضي اللايت والبدي، غالبا هو السبب"],["المروحة ما تشتغل","فحص","فيوز C/FAN 40A والريلي وفيشة المروحة وحساس الحرارة"],["الولاعة ما تشتغل","15A","فيوز P/OUTLET بالعلبة الداخلية"],["المسجل طافي","15A","فيوز AUDIO و D/CLOCK 10A بالداخلية"],["الجام ما يتحرك","25A","فيوز P/WDW DR او ASS حسب الجهة"],["قفل الابواب","20A","فيوز DR LOCK بالداخلية"],["الارضي","مهم","نظف نقاط الارضي على البدي والمحرك، هواي اعطال غريبة سببها ارضي ضعيف"],["تبديل الفيوز","نفس الرقم","لا تخلي فيوز اكبر ابدا، يحرق الواير بدل الفيوز"]
+{pic:"🛠️",title:"فحص سريع",sub:"بطارية وسلف ولايت",rows:[
+["بطارية","12.6V","محرك طافي"],["دينمو","13.8-14.4V","محرك شغال"],["سلف يطقطق","فحص","بطارية وكيبل وارضي"],["سلف ساكت","فحص","START وريلي وسويج كير"],["لايت ضعيف","ارضي","نظف ارضي لايت وبدي"],["مروحة واقفة","C/FAN 40A","ريلي وفيشة وحساس حرارة"],["فيوز","نفس الرقم","لا تخلي اكبر ابدا"]
 ]},
-{pic:"📒",title:"ملاحظاتي بالورشة",sub:"تنحفظ بجهازك",rows:[]}
+{pic:"📒",title:"ملاحظاتي",sub:"تنحفظ بجهازك",rows:[]}
 ];
-function rowsHtml(rows){
-return rows.map(function(r){
-return '<div class="row"><div><b>'+r[0]+'</b><br>'+r[2]+'</div><span class="amp">'+r[1]+'</span></div>';
-}).join("");
-}
-function buildMenu(){
-document.getElementById("menu").innerHTML=sections.map(function(s,i){
-return '<div class="tile" onclick="openPage('+i+')"><div class="pic">'+s.pic+'</div><b>'+s.title+'</b><span>'+s.sub+'</span></div>';
-}).join("");
-}
-function openPage(i){
-var s=sections[i];
-var html='<div class="pic">'+s.pic+'</div><h2>'+s.title+'</h2><p style="text-align:center">'+s.sub+'</p>';
-if(i===sections.length-1){
-html+='<textarea id="notes" rows="8" placeholder="اكتب ملاحظاتك هنا"></textarea><button class="back" onclick="save()">حفظ الملاحظات</button><p id="msg"></p>';
-}else{
-html+=rowsHtml(s.rows);
-}
+function rowsHtml(rows){return rows.map(function(r){return '<div class="row"><div><b>'+r[0]+'</b><br>'+r[2]+'</div><span class="amp">'+r[1]+'</span></div>';}).join("");}
+function buildMenu(){document.getElementById("menu").innerHTML=sections.map(function(s,i){return '<div class="tile" onclick="openPage('+i+')"><div class="pic">'+s.pic+'</div><b>'+s.title+'</b><span>'+s.sub+'</span></div>';}).join("");}
+function openPage(i){var s=sections[i];var html="<h2>"+s.pic+" "+s.title+"</h2>";
+if(i===sections.length-1){html+='<textarea id="notes" rows="8" placeholder="اكتب ملاحظاتك"></textarea><button class="back" onclick="save()">حفظ</button><p id="msg"></p>';}
+else{html+=rowsHtml(s.rows);}
 document.getElementById("content").innerHTML=html;
-if(i===sections.length-1){
-document.getElementById("notes").value=localStorage.getItem("forte_notes")||"";
-}
-document.getElementById("home").style.display="none";
-document.getElementById("page").style.display="block";
-window.scrollTo(0,0);
-}
-function goHome(){
-document.getElementById("page").style.display="none";
-document.getElementById("home").style.display="block";
-window.scrollTo(0,0);
-}
-function search(){
-var q=document.getElementById("q").value.trim().toLowerCase();
-var box=document.getElementById("results");
+if(i===sections.length-1){document.getElementById("notes").value=localStorage.getItem("forte_notes")||"";}
+document.getElementById("home").style.display="none";document.getElementById("page").style.display="block";window.scrollTo(0,0);}
+function goHome(){document.getElementById("page").style.display="none";document.getElementById("home").style.display="block";window.scrollTo(0,0);}
+function search(){var q=document.getElementById("q").value.trim().toLowerCase();var box=document.getElementById("results");
 if(!q){box.innerHTML="";return;}
-var found=[];
-sections.forEach(function(s){
-s.rows.forEach(function(r){
-if((s.title+r.join(" ")).toLowerCase().indexOf(q)>-1)found.push([r[0]+"، "+s.title,r[1],r[2]]);
-});
-});
-box.innerHTML='<div class="box">'+(found.length?rowsHtml(found):"ما لگيت نتيجة")+"</div>";
-}
-function save(){
-localStorage.setItem("forte_notes",document.getElementById("notes").value);
-document.getElementById("msg").textContent="انحفظت ملاحظاتك";
-}
+var found=[];sections.forEach(function(s){s.rows.forEach(function(r){if((s.title+r.join(" ")).toLowerCase().indexOf(q)>-1)found.push([r[0]+"، "+s.title,r[1],r[2]]);});});
+box.innerHTML='<div class="box">'+(found.length?rowsHtml(found):"ما لگيت نتيجة، دز الكود هنا بالمحادثة واشرحه")+"</div>";}
+function save(){localStorage.setItem("forte_notes",document.getElementById("notes").value);document.getElementById("msg").textContent="انحفظت";}
 buildMenu();
 </script>
 </body>
