@@ -9,49 +9,96 @@ body{font-family:sans-serif;background:#0b2a5b;color:#fff;margin:0;padding:16px}
 h1{text-align:center;font-size:26px}
 .bolt{text-align:center;font-size:64px}
 input,textarea{width:100%;padding:12px;border-radius:10px;border:0;font-size:17px;box-sizing:border-box;margin:8px 0}
-.card{background:#fff;color:#111;border-radius:14px;padding:14px;margin:12px 0}
-.card h2{margin:0 0 8px;color:#0b2a5b}
+details{background:#fff;color:#111;border-radius:14px;padding:14px;margin:12px 0}
+summary{font-size:20px;font-weight:bold;color:#0b2a5b;cursor:pointer}
+.row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #ddd;padding:9px 0}
+.amp{background:#ffc400;border-radius:8px;padding:2px 10px;font-weight:bold;white-space:nowrap;height:fit-content}
 button{width:100%;padding:14px;border:0;border-radius:10px;background:#ffc400;font-size:18px;font-weight:bold}
-small{color:#444}
+.card{background:#fff;color:#111;border-radius:14px;padding:14px;margin:12px 0}
 </style>
 </head>
 <body>
 <div class="bolt">⚡</div>
 <h1>كهربائي فورتي 2010</h1>
-<input id="q" placeholder="ابحث: فيوز، ريلي، لايت..." oninput="filter()">
+<input id="q" placeholder="ابحث: هورن، لايت، ولاعة، HORN..." oninput="filter()">
 <div id="list"></div>
 <div class="card">
 <h2>ملاحظاتي بالورشة</h2>
-<textarea id="notes" rows="6" placeholder="اكتب ملاحظاتك هنا، تنحفظ بجهازك"></textarea>
+<textarea id="notes" rows="5" placeholder="اكتب ملاحظاتك هنا"></textarea>
 <button onclick="save()">حفظ الملاحظات</button>
-<p><small id="msg"></small></p>
+<p id="msg"></p>
 </div>
 <script>
-var data=[
-["علبة الفيوزات الداخلية","مكانها اسفل الدشبول جهة السائق. افحص الفيوز بالنظر وبالمصباح الفاحص قبل التبديل، وخلي نفس الرقم المكتوب على الغطاء."],
-["علبة الفيوزات الخارجية","يم البطارية بحوض المحرك. بيها فيوزات وريليات رئيسية مثل المروحة واللايت والهورن."],
-["الريليات","اذا الريلي ما يطقطق، بدل مكانه بريلي نفس الرقم للتجربة قبل ما تشتري جديد."],
-["البطارية والدينمو","البطارية السليمة حوالي 12.6 فولت والمحرك طافي، وحوالي 13.8 الى 14.4 والمحرك شغال."],
-["اللايتات","افحص الفيوز ثم اللمبة ثم الارضي. ضعف النور غالبا ارضي وسخ او مرخي."],
-["السلف","اذا تسمع طقة وحدة، افحص البطارية والكيبلات والارضي قبل تبديل السلف."],
-["المروحة","اذا ما تشتغل والمحرك حامي، افحص الفيوز والريلي وفيشة المروحة وحساس الحرارة."],
-["الارضي","نظف نقاط الارضي على البدي والمحرك، هواي اعطال غريبة سببها ارضي ضعيف."]
+var sections=[
+["علبة الفيوزات الداخلية، يم السائق",[
+["START","10A","تشغيل وريلي السلف"],
+["A/CON SW","10A","سويج التبريد"],
+["MIRR. HTD","10A","تدفئة المرايات"],
+["S/HTR","15A","تدفئة الكراسي"],
+["A/CON","10A","التبريد وفان الداخلية"],
+["HEAD LAMP","10A","اللايتات"],
+["WIPER (FR)","25A","الماسحات الامامية"],
+["DRL","15A","لايت النهاري"],
+["P/WDW DR","25A","جام جهة السائق"],
+["D/CLOCK","10A","المسجل والساعة والمرايات"],
+["P/OUTLET","15A","الولاعة ومنفذ الكهرباء"],
+["DR LOCK","20A","قفل الابواب"],
+["DEICER","15A","تدفئة الجامة الامامية"],
+["STOP LP","15A","لايت البريك"],
+["ROOM LP","15A","لايت الداخلية والسقف"],
+["AUDIO","15A","المسجل"]
+]],
+["علبة الفيوزات الخارجية، يم البطارية",[
+["ALT","125A","الدينمو الرئيسي"],
+["MDPS","80A","الستيرن الكهربائي"],
+["C/FAN","40A","مروحة الراديتر"],
+["BLOWER","40A","فان التبريد"],
+["HTD GLASS","40A","تدفئة الجامة الخلفية"],
+["IGN 1","30A","سويج التشغيل"],
+["IGN 2","30A","سويج التشغيل والسلف"],
+["BATT 1","50A","تغذية علبة الداخلية والجام"],
+["BATT 2","50A","تغذية الداخلية والمسجل والقفل"],
+["ECU","30A","ريلي كمبيوتر المحرك"],
+["IGN COIL","20A","كويلات الاشتعال"],
+["INJECTOR","10A","النوزلات وحساس الكرنك"],
+["F/PUMP","15A","فيت بمب البنزين"],
+["A/CON","10A","ريلي كمبريسر التبريد"],
+["H/LP HI","20A","اللايت العالي"],
+["H/LP LO LH","10A","اللايت الناصي يسار"],
+["H/LP LO RH","10A","اللايت الناصي يمين"],
+["HORN","10A","الهورن"],
+["FOG LP FR","10A","كشافات الضباب الامامية"],
+["ABS 1","40A","نظام ABS"],
+["ABS 2","40A","نظام ABS والثبات"]
+]],
+["فحص سريع بالورشة",[
+["البطارية","12.6V","والمحرك طافي"],
+["الدينمو","14V","تقريبا والمحرك شغال"],
+["الفيوز","نفس الرقم","لا تخلي اكبر ابدا"],
+["الريلي","بدل للتجربة","بريلي نفس الرقم والمكان"],
+["الارضي","نظفه","سبب هواي اعطال غريبة"]
+]]
 ];
-function render(items){
-document.getElementById("list").innerHTML=items.map(function(x){
-return '<div class="card"><h2>'+x[0]+'</h2><p>'+x[1]+'</p></div>';
-}).join("")||'<div class="card">ما لگيت نتيجة، جرب كلمة ثانية</div>';
+function render(q){
+var html="";
+sections.forEach(function(s){
+var rows=s[1].filter(function(r){return (s[0]+r.join(" ")).toLowerCase().indexOf(q)>-1;});
+if(!rows.length)return;
+html+="<details "+(q?"open":"")+"><summary>"+s[0]+" ⬇</summary>";
+rows.forEach(function(r){
+html+='<div class="row"><div><b>'+r[0]+'</b><br>'+r[2]+'</div><span class="amp">'+r[1]+'</span></div>';
+});
+html+="</details>";
+});
+document.getElementById("list").innerHTML=html||'<div class="card">ما لگيت نتيجة</div>';
 }
-function filter(){
-var q=document.getElementById("q").value.trim();
-render(data.filter(function(x){return (x[0]+x[1]).indexOf(q)>-1;}));
-}
+function filter(){render(document.getElementById("q").value.trim().toLowerCase());}
 function save(){
 localStorage.setItem("forte_notes",document.getElementById("notes").value);
 document.getElementById("msg").textContent="انحفظت ملاحظاتك";
 }
 document.getElementById("notes").value=localStorage.getItem("forte_notes")||"";
-render(data);
+render("");
 </script>
 </body>
 </html>
