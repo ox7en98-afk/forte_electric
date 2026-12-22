@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كهربائي فورتي 2010</title>
+<style>
+body{font-family:sans-serif;background:#0b2a5b;color:#fff;margin:0;padding:16px}
+h1{text-align:center;font-size:26px}
+.bolt{text-align:center;font-size:64px}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:0;font-size:17px;box-sizing:border-box;margin:8px 0}
+.card{background:#fff;color:#111;border-radius:14px;padding:14px;margin:12px 0}
+.card h2{margin:0 0 8px;color:#0b2a5b}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#ffc400;font-size:18px;font-weight:bold}
+small{color:#444}
+</style>
+</head>
+<body>
+<div class="bolt">⚡</div>
+<h1>كهربائي فورتي 2010</h1>
+<input id="q" placeholder="ابحث: فيوز، ريلي، لايت..." oninput="filter()">
+<div id="list"></div>
+<div class="card">
+<h2>ملاحظاتي بالورشة</h2>
+<textarea id="notes" rows="6" placeholder="اكتب ملاحظاتك هنا، تنحفظ بجهازك"></textarea>
+<button onclick="save()">حفظ الملاحظات</button>
+<p><small id="msg"></small></p>
+</div>
+<script>
+var data=[
+["علبة الفيوزات الداخلية","مكانها اسفل الدشبول جهة السائق. افحص الفيوز بالنظر وبالمصباح الفاحص قبل التبديل، وخلي نفس الرقم المكتوب على الغطاء."],
+["علبة الفيوزات الخارجية","يم البطارية بحوض المحرك. بيها فيوزات وريليات رئيسية مثل المروحة واللايت والهورن."],
+["الريليات","اذا الريلي ما يطقطق، بدل مكانه بريلي نفس الرقم للتجربة قبل ما تشتري جديد."],
+["البطارية والدينمو","البطارية السليمة حوالي 12.6 فولت والمحرك طافي، وحوالي 13.8 الى 14.4 والمحرك شغال."],
+["اللايتات","افحص الفيوز ثم اللمبة ثم الارضي. ضعف النور غالبا ارضي وسخ او مرخي."],
+["السلف","اذا تسمع طقة وحدة، افحص البطارية والكيبلات والارضي قبل تبديل السلف."],
+["المروحة","اذا ما تشتغل والمحرك حامي، افحص الفيوز والريلي وفيشة المروحة وحساس الحرارة."],
+["الارضي","نظف نقاط الارضي على البدي والمحرك، هواي اعطال غريبة سببها ارضي ضعيف."]
+];
+function render(items){
+document.getElementById("list").innerHTML=items.map(function(x){
+return '<div class="card"><h2>'+x[0]+'</h2><p>'+x[1]+'</p></div>';
+}).join("")||'<div class="card">ما لگيت نتيجة، جرب كلمة ثانية</div>';
+}
+function filter(){
+var q=document.getElementById("q").value.trim();
+render(data.filter(function(x){return (x[0]+x[1]).indexOf(q)>-1;}));
+}
+function save(){
+localStorage.setItem("forte_notes",document.getElementById("notes").value);
+document.getElementById("msg").textContent="انحفظت ملاحظاتك";
+}
+document.getElementById("notes").value=localStorage.getItem("forte_notes")||"";
+render(data);
+</script>
+</body>
+</html>
