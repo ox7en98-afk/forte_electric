@@ -6,99 +6,103 @@
 <title>كهربائي فورتي 2010</title>
 <style>
 body{font-family:sans-serif;background:#0b2a5b;color:#fff;margin:0;padding:16px}
-h1{text-align:center;font-size:26px}
-.bolt{text-align:center;font-size:64px}
+h1{text-align:center;font-size:26px;margin:6px}
+.bolt{text-align:center;font-size:54px}
 input,textarea{width:100%;padding:12px;border-radius:10px;border:0;font-size:17px;box-sizing:border-box;margin:8px 0}
-details{background:#fff;color:#111;border-radius:14px;padding:14px;margin:12px 0}
-summary{font-size:20px;font-weight:bold;color:#0b2a5b;cursor:pointer}
-.row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #ddd;padding:9px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.tile{background:#fff;color:#111;border-radius:16px;padding:18px 10px;text-align:center;cursor:pointer}
+.tile .pic{font-size:58px;line-height:1.2}
+.tile b{display:block;font-size:18px;color:#0b2a5b;margin-top:8px}
+.tile span{font-size:14px;color:#555}
+.page{display:none}
+.back{width:100%;padding:14px;border:0;border-radius:10px;background:#ffc400;font-size:18px;font-weight:bold;margin:10px 0}
+.box{background:#fff;color:#111;border-radius:16px;padding:16px}
+.box .pic{font-size:64px;text-align:center}
+.box h2{text-align:center;color:#0b2a5b;margin:6px}
+.row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #ddd;padding:10px 0}
 .amp{background:#ffc400;border-radius:8px;padding:2px 10px;font-weight:bold;white-space:nowrap;height:fit-content}
-button{width:100%;padding:14px;border:0;border-radius:10px;background:#ffc400;font-size:18px;font-weight:bold}
-.card{background:#fff;color:#111;border-radius:14px;padding:14px;margin:12px 0}
 </style>
 </head>
 <body>
 <div class="bolt">⚡</div>
 <h1>كهربائي فورتي 2010</h1>
-<input id="q" placeholder="ابحث: هورن، لايت، ولاعة، HORN..." oninput="filter()">
-<div id="list"></div>
-<div class="card">
-<h2>ملاحظاتي بالورشة</h2>
-<textarea id="notes" rows="5" placeholder="اكتب ملاحظاتك هنا"></textarea>
-<button onclick="save()">حفظ الملاحظات</button>
-<p id="msg"></p>
+
+<div id="home">
+<input id="q" placeholder="ابحث: هورن، لايت، ولاعة، HORN..." oninput="search()">
+<div id="results"></div>
+<div class="grid" id="menu"></div>
 </div>
+
+<div id="page" class="page">
+<button class="back" onclick="goHome()">⬅ رجوع للقائمة الرئيسية</button>
+<div class="box" id="content"></div>
+<button class="back" onclick="goHome()">⬅ رجوع للقائمة الرئيسية</button>
+</div>
+
 <script>
 var sections=[
-["علبة الفيوزات الداخلية، يم السائق",[
-["START","10A","تشغيل وريلي السلف"],
-["A/CON SW","10A","سويج التبريد"],
-["MIRR. HTD","10A","تدفئة المرايات"],
-["S/HTR","15A","تدفئة الكراسي"],
-["A/CON","10A","التبريد وفان الداخلية"],
-["HEAD LAMP","10A","اللايتات"],
-["WIPER (FR)","25A","الماسحات الامامية"],
-["DRL","15A","لايت النهاري"],
-["P/WDW DR","25A","جام جهة السائق"],
-["D/CLOCK","10A","المسجل والساعة والمرايات"],
-["P/OUTLET","15A","الولاعة ومنفذ الكهرباء"],
-["DR LOCK","20A","قفل الابواب"],
-["DEICER","15A","تدفئة الجامة الامامية"],
-["STOP LP","15A","لايت البريك"],
-["ROOM LP","15A","لايت الداخلية والسقف"],
-["AUDIO","15A","المسجل"]
-]],
-["علبة الفيوزات الخارجية، يم البطارية",[
-["ALT","125A","الدينمو الرئيسي"],
-["MDPS","80A","الستيرن الكهربائي"],
-["C/FAN","40A","مروحة الراديتر"],
-["BLOWER","40A","فان التبريد"],
-["HTD GLASS","40A","تدفئة الجامة الخلفية"],
-["IGN 1","30A","سويج التشغيل"],
-["IGN 2","30A","سويج التشغيل والسلف"],
-["BATT 1","50A","تغذية علبة الداخلية والجام"],
-["BATT 2","50A","تغذية الداخلية والمسجل والقفل"],
-["ECU","30A","ريلي كمبيوتر المحرك"],
-["IGN COIL","20A","كويلات الاشتعال"],
-["INJECTOR","10A","النوزلات وحساس الكرنك"],
-["F/PUMP","15A","فيت بمب البنزين"],
-["A/CON","10A","ريلي كمبريسر التبريد"],
-["H/LP HI","20A","اللايت العالي"],
-["H/LP LO LH","10A","اللايت الناصي يسار"],
-["H/LP LO RH","10A","اللايت الناصي يمين"],
-["HORN","10A","الهورن"],
-["FOG LP FR","10A","كشافات الضباب الامامية"],
-["ABS 1","40A","نظام ABS"],
-["ABS 2","40A","نظام ABS والثبات"]
-]],
-["فحص سريع بالورشة",[
-["البطارية","12.6V","والمحرك طافي"],
-["الدينمو","14V","تقريبا والمحرك شغال"],
-["الفيوز","نفس الرقم","لا تخلي اكبر ابدا"],
-["الريلي","بدل للتجربة","بريلي نفس الرقم والمكان"],
-["الارضي","نظفه","سبب هواي اعطال غريبة"]
-]]
+{pic:"🧰",title:"علبة الفيوزات الداخلية",sub:"يم السائق، 25 فيوز",rows:[
+["START","10A","ريلي السلف وحساس الكير"],["A/CON SW","10A","سويج التبريد وكمبيوتر المحرك"],["MIRR. HTD","10A","تدفئة المرايات الجانبية"],["S/HTR","15A","تدفئة الكراسي الامامية"],["A/CON","10A","ريلي فان الداخلية والتبريد وفتحة السقف"],["HEAD LAMP","10A","ريليات اللايت العالي والناصي"],["WIPER (FR)","25A","الماسحات الامامية وماطورها"],["DRL","15A","لايت النهاري"],["FOG LP RR","10A","كشاف الضباب الخلفي"],["P/WDW DR","25A","جام السائق والجام الخلفي يسار"],["P/WDW ASS","25A","جام الراكب والجام الخلفي يمين"],["D/CLOCK","10A","المسجل والساعة وسويج المرايات"],["P/OUTLET","15A","الولاعة ومنفذ الكهرباء"],["DR LOCK","20A","قفل وفتح الابواب وفتحة السقف"],["DEICER","15A","تدفئة اسفل الجامة الامامية"],["STOP LP","15A","لايت البريك وسويج البريك"],["ROOM LP","15A","لايت السقف والداخلية والصندوق والعدادات"],["AUDIO","15A","المسجل"],["CLUSTER","10A","العدادات"],["A/BAG","15A","الايرباك"],["TAIL LP LH","10A","لايت خلفي يسار ولايت امامي يسار"],["TAIL LP RH","10A","لايت خلفي يمين ولايت امامي يمين ولوحة الرقم"],["HAZARD LP","15A","الدبل اشارة"],["TRUNK OPEN","15A","فتح الصندوق"],["IGN1-A","15A","التشغيل والستيرن الكهربائي"]
+]},
+{pic:"🔋",title:"علبة الفيوزات الخارجية",sub:"يم البطارية، 29 فيوز",rows:[
+["ALT","125A","الدينمو الرئيسي، يغذي اغلب العلبة"],["MDPS","80A","الستيرن الكهربائي"],["ABS 2","40A","نظام ABS والثبات"],["C/FAN","40A","ريليات مروحة الراديتر"],["BLOWER","40A","ريلي فان التبريد"],["HTD GLASS","40A","تدفئة الجامة الخلفية"],["IGN 2","30A","سويج التشغيل وريلي السلف"],["BATT 1","50A","تغذية الداخلية: لايتات خلفية وجام وقفل"],["ABS 1","40A","نظام ABS والثبات"],["IGN 1","30A","سويج التشغيل"],["BATT 2","50A","تغذية الداخلية: مسجل وبريك وقفل وصندوق"],["ECU","30A","ريلي كمبيوتر المحرك الرئيسي"],["IGN COIL","20A","كويلات الاشتعال الاربعة"],["SNSR 2","10A","حساسات الكام وريلي الفيت بمب والمروحة"],["ECU 2","10A","كمبيوتر المحرك وحساس الاوكسجين"],["INJECTOR","10A","النوزلات وحساس الكرنك وريلي التبريد"],["SNSR 1","15A","كمبيوتر المحرك وصمام التبخير"],["ECU 1","10A","كمبيوتر المحرك"],["ECU 3","15A","كويلات الاشتعال وكمبيوتر المحرك"],["A/CON","10A","ريلي كمبريسر التبريد"],["F/PUMP","15A","ريلي فيت بمب البنزين"],["B/UP LP","10A","لايت الرجوع للخلف"],["ABS","10A","كمبيوتر ABS وفيشة الفحص"],["SNSR 3","10A","حساس السرعة وسويج البريك"],["H/LP LO LH","10A","اللايت الناصي يسار"],["H/LP LO RH","10A","اللايت الناصي يمين"],["FOG LP FR","10A","ريلي كشافات الضباب الامامية"],["H/LP HI","20A","ريلي اللايت العالي"],["HORN","10A","ريلي الهورن"]
+]},
+{pic:"🔌",title:"الريليات",sub:"فحص وتبديل",rows:[
+["ريلي السلف","START","اذا ما يطقطق افحص فيوز START 10A الداخلي و IGN 2"],["ريلي الفيت بمب","F/PUMP","طقطقة خفيفة من تفتح سويج، واذا ساكت بدل مكانه للتجربة"],["ريلي المروحة","C/FAN","فيوزه 40A، اذا المروحة ما تشتغل والمحرك حامي افحصه هو وحساس الحرارة"],["ريلي الهورن","HORN","فيوزه 10A، اذا الهورن ساكت افحص الفيوز ثم الريلي ثم الهورن نفسه"],["ريلي اللايت","H/LP","العالي 20A والناصي 10A لكل جهة"],["ريلي التبريد","A/CON","فيوزه 10A خارجي و 10A داخلي، يتحكم بكمبريسر التبريد"],["قاعدة عامة","تبديل","بدل الريلي المشكوك بيه بريلي نفس الرقم من مكان مو مهم للتجربة قبل الشراء"]
+]},
+{pic:"🛠️",title:"اعطال وفحص سريع",sub:"بطارية، سلف، لايت",rows:[
+["البطارية","12.6V","والمحرك طافي، اقل من 12 يعني ضعيفة"],["الدينمو","13.8-14.4V","والمحرك شغال، اقل من هذا يعني ما يشحن"],["السلف يطقطق مرة","فحص","بطارية وكيبلات وارضي قبل تبديل السلف"],["السلف ساكت","فحص","فيوز START وريلي السلف وسويج الكير"],["اللايت ضعيف","ارضي","نظف ارضي اللايت والبدي، غالبا هو السبب"],["المروحة ما تشتغل","فحص","فيوز C/FAN 40A والريلي وفيشة المروحة وحساس الحرارة"],["الولاعة ما تشتغل","15A","فيوز P/OUTLET بالعلبة الداخلية"],["المسجل طافي","15A","فيوز AUDIO و D/CLOCK 10A بالداخلية"],["الجام ما يتحرك","25A","فيوز P/WDW DR او ASS حسب الجهة"],["قفل الابواب","20A","فيوز DR LOCK بالداخلية"],["الارضي","مهم","نظف نقاط الارضي على البدي والمحرك، هواي اعطال غريبة سببها ارضي ضعيف"],["تبديل الفيوز","نفس الرقم","لا تخلي فيوز اكبر ابدا، يحرق الواير بدل الفيوز"]
+]},
+{pic:"📒",title:"ملاحظاتي بالورشة",sub:"تنحفظ بجهازك",rows:[]}
 ];
-function render(q){
-var html="";
-sections.forEach(function(s){
-var rows=s[1].filter(function(r){return (s[0]+r.join(" ")).toLowerCase().indexOf(q)>-1;});
-if(!rows.length)return;
-html+="<details "+(q?"open":"")+"><summary>"+s[0]+" ⬇</summary>";
-rows.forEach(function(r){
-html+='<div class="row"><div><b>'+r[0]+'</b><br>'+r[2]+'</div><span class="amp">'+r[1]+'</span></div>';
-});
-html+="</details>";
-});
-document.getElementById("list").innerHTML=html||'<div class="card">ما لگيت نتيجة</div>';
+function rowsHtml(rows){
+return rows.map(function(r){
+return '<div class="row"><div><b>'+r[0]+'</b><br>'+r[2]+'</div><span class="amp">'+r[1]+'</span></div>';
+}).join("");
 }
-function filter(){render(document.getElementById("q").value.trim().toLowerCase());}
+function buildMenu(){
+document.getElementById("menu").innerHTML=sections.map(function(s,i){
+return '<div class="tile" onclick="openPage('+i+')"><div class="pic">'+s.pic+'</div><b>'+s.title+'</b><span>'+s.sub+'</span></div>';
+}).join("");
+}
+function openPage(i){
+var s=sections[i];
+var html='<div class="pic">'+s.pic+'</div><h2>'+s.title+'</h2><p style="text-align:center">'+s.sub+'</p>';
+if(i===sections.length-1){
+html+='<textarea id="notes" rows="8" placeholder="اكتب ملاحظاتك هنا"></textarea><button class="back" onclick="save()">حفظ الملاحظات</button><p id="msg"></p>';
+}else{
+html+=rowsHtml(s.rows);
+}
+document.getElementById("content").innerHTML=html;
+if(i===sections.length-1){
+document.getElementById("notes").value=localStorage.getItem("forte_notes")||"";
+}
+document.getElementById("home").style.display="none";
+document.getElementById("page").style.display="block";
+window.scrollTo(0,0);
+}
+function goHome(){
+document.getElementById("page").style.display="none";
+document.getElementById("home").style.display="block";
+window.scrollTo(0,0);
+}
+function search(){
+var q=document.getElementById("q").value.trim().toLowerCase();
+var box=document.getElementById("results");
+if(!q){box.innerHTML="";return;}
+var found=[];
+sections.forEach(function(s){
+s.rows.forEach(function(r){
+if((s.title+r.join(" ")).toLowerCase().indexOf(q)>-1)found.push([r[0]+"، "+s.title,r[1],r[2]]);
+});
+});
+box.innerHTML='<div class="box">'+(found.length?rowsHtml(found):"ما لگيت نتيجة")+"</div>";
+}
 function save(){
 localStorage.setItem("forte_notes",document.getElementById("notes").value);
 document.getElementById("msg").textContent="انحفظت ملاحظاتك";
 }
-document.getElementById("notes").value=localStorage.getItem("forte_notes")||"";
-render("");
+buildMenu();
 </script>
 </body>
 </html>
